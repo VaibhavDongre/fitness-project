@@ -21,11 +21,11 @@ public class UserService {
 
         User user = new User();
         user.setEmail(request.getEmail());
-        user.setFirstName(request.getLastName());
+        user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
         user.setPassword(request.getPassword());
 
-        User savedUser = new User();
+        User savedUser = repository.save(user);
         UserResponse userResponse = new UserResponse();
         userResponse.setId(savedUser.getId());
         userResponse.setPassword(savedUser.getPassword());
